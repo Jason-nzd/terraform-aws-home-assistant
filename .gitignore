@@ -1,0 +1,12 @@
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Local variable files
+local.tfvars
+
+# OS junk
+.DS_Store
+Thumbs.db
