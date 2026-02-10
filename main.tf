@@ -1,6 +1,14 @@
 # Basic AWS provider configuration
 provider "aws" {
-  region = "ap-southeast-6"
+  region = var.aws_region
+}
+variable "aws_region" {
+  type        = string
+  description = "AWS region to deploy resources in"
+}
+variable "ec2_instance_type" {
+  type        = string
+  description = "EC2 instance type for Home Assistant - t3.small or t3.micro recommended"
 }
 variable "key_pair_name" {
   type        = string
@@ -131,7 +139,7 @@ resource "aws_security_group" "ec2_sg" {
 # EC2 instance running Home Assistant
 resource "aws_instance" "home_assistant" {
   ami                    = data.aws_ami.ubuntu_2204.id
-  instance_type          = "t3.small"
+  instance_type          = var.ec2_instance_type
   key_name               = var.key_pair_name
   subnet_id              = data.aws_subnets.default.ids[0]
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]

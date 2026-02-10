@@ -4,7 +4,7 @@ This project deploys a private, secure, always‑on 'Home Assistant' instance us
 
 'Home Assistant' is an open source home automation project: https://www.home-assistant.io
 
-It is designed to be combined with an old android phone running Tailscale or a similiar tunnelling VPN to link the AWS Home Assistant to your local LAN. This provides a Home Assistant solution at zero cost.
+It is designed to be combined with an old android phone running Tailscale or a similiar tunnelling VPN to link the AWS Home Assistant to your local LAN. If you have an old android phone this provides a Home Assistant solution at zero cost.
 
 This Terraform setup includes:
 
@@ -43,6 +43,8 @@ cd terraform-aws-home-assistant
 
 ### Edit the terraform.tfvars file with your values
 ```bash
+aws_region = "us-east-1"
+ec2_instance_type = "t3.small"
 key_pair_name = ""
 local_private_key_path = ""
 ```
