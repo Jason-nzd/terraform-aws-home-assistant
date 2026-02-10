@@ -4,7 +4,7 @@ This project deploys a private, secure, always‑on 'Home Assistant' instance us
 
 'Home Assistant' is an open source home automation project: https://www.home-assistant.io
 
-Once setup your private instance can be accessed remotely 24/7 via the web or using the official Android/iOS companion apps.
+It is designed to be combined with an old android phone running Tailscale or a similiar tunnelling VPN to link the AWS Home Assistant to your local LAN. This provides a Home Assistant solution at zero cost.
 
 This Terraform setup includes:
 
@@ -12,6 +12,19 @@ This Terraform setup includes:
 - Home Assistant via Docker
 - Application Load Balancer (ALB) with HTTPS (self‑signed certificate)
 - Public ALB website for remote access similiar to the format: `*.elb.amazonaws.com`
+
+```mermaid
+flowchart TD
+    A[End User Device - Android/iPhone/Laptop/etc] --> B
+    B[ALB Public Website *.elb.amazonaws.com] --> C{AWS Virtual Network}
+    C --> D[EC2 Instance Running Home Assistant]
+    C --> E[Tailscale VPN Tunnel] --> P
+    P[Old Android Phone At Home 24/7] --> F{Home LAN}
+    F --> G[Smart Lamps]
+    F --> H[Smart Thermometers]
+    F --> I[Security Cameras]
+    F --> J[Other Home Devices]
+```
 
 ## Requirements
 
@@ -24,8 +37,8 @@ This Terraform setup includes:
 
 ### Clone the repository
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/Jason-nzd/terraform-aws-home-assistant
+cd terraform-aws-home-assistant
 ```
 
 ### Edit the terraform.tfvars file with your values
@@ -50,10 +63,15 @@ A url similiar to `https://ha-alb-12345678.region.elb.amazonaws.com` will be out
 
 When accessing the website, the self-signed http certificate created by the ALB must be manually accepted on each device. This is a limitation of using the free ALB domain.
 
-Home Assistant is now ready for testing.
+Home Assistant is now ready for configuration.
 
 ### Shut Down Terraform
 ```bash
 terraform destroy -auto-approve
 ```
 Will wipe all resources and configurations created, putting your AWS back into a clean state.
+
+
+## Todo:
+- Integrate Tailscale
+- Provide Security Solutions
