@@ -4,7 +4,7 @@ This project deploys a private, secure, always‑on 'Home Assistant' instance us
 
 'Home Assistant' is an open source home automation project: https://www.home-assistant.io
 
-It is designed to be combined with an old android phone running Tailscale or a similiar tunnelling VPN to link the AWS Home Assistant to your local LAN. If you have an old android phone this provides a Home Assistant solution at zero cost.
+This solution is designed to be combined with an old android phone running Tailscale or a similiar tunnelling VPN to link the AWS Home Assistant to your local LAN. If you have an old android phone this provides a basic Home Assistant solution at practically zero cost.
 
 This Terraform setup includes:
 
@@ -32,6 +32,7 @@ flowchart TD
 - AWS CLI configured with credentials
 - An existing AWS EC2 key pair
 - A `.pem` key pair file stored locally for SSH access
+- An old Android device or other LAN device running as a VPN endpoint
 
 ## Setup
 
@@ -73,7 +74,6 @@ terraform destroy -auto-approve
 ```
 Will wipe all resources and configurations created, putting your AWS back into a clean state.
 
-
 ## Todo:
-- Integrate Tailscale
-- Provide Security Solutions
+- Integrate Tailscale VPN
+- Provide security solutions
